@@ -64,7 +64,7 @@ mc=gg.multiChoice({
 	NA.."REMOVE ADS", 
 	DU.."RELEASE ULTIMATE",
 	ST.."FREE SKIP",
-	BL.."BONUS LVL", 
+	--BL.."BONUS LVL", 
 	NM.."COST REVENGE",
 	CB.."UPGRADE BUILDING",
 	"[ EXIT ]"},
@@ -76,13 +76,13 @@ mc=gg.multiChoice({
 	if mc[3] then noads() end 
 	if mc[4] then ultimate() end
 	if mc[5] then skip() end
-	if mc[6] then bonus() end 
-	if mc[7] then neg() end 
-	if mc[8] then build() end 
+	--if mc[6] then bonus() end 
+	if mc[6] then neg() end 
+	if mc[7] then build() end 
 
 		
 
-	if mc[9] then exit() return end 
+	if mc[8] then exit() return end 
 	
 
 
