@@ -166,6 +166,189 @@ end
 
 --███████████████████████
 
+OFF="❌ " ON="✅ "
+NA=OFF DC=OFF WS=OFF 
+CD=OFF BL=OFF DU=OFF 
+LB=OFF ED=OFF TH=OFF 
+ST=OFF TM=OFF NM=OFF 
+CB=OFF ck=OFF kc=OFF
+
+
+function menu()
+gg.setRanges(gg.REGION_ANONYMOUS) 
+gg.toast(xTAGx)  
+mc=gg.multiChoice({
+    ED.."REMOVE ENEMY WAVE",
+    CD.."CAN EQUIP CARD", 
+	NA.."REMOVE ADS", 
+	DU.."RELEASE ULTIMATE",
+	ST.."FREE SKIP",
+	ck.."UNLOCK ALL CARD", 
+	kc.."MAX LEVEL CARD",
+	NM.."COST REVENGE",
+	CB.."UPGRADE BUILDING",
+	"[ EXIT ]"},
+    {},xTAGx.."\n"..UPDATE.."\n"..GLabel.." "..GVersion.." "..xBITx)
+	
+	if mc==nil then cancel() return end
+	if mc[1] then deploy() end 
+	if mc[2] then cards() end
+	if mc[3] then noads() end 
+	if mc[4] then ultimate() end
+	if mc[5] then skip() end
+	if mc[6] then bonus() end 
+	if mc[7] then max() end 
+	if mc[8] then neg() end 
+	if mc[9] then build() end 
+
+		
+
+	if mc[10] then exit() return end 
+	
+
+
+gg.toast("[√] Complete") 
+
+
+end
+--███████████████████████
+
+-- class VoodooSauce
+A[1].method="IsPremiumOrHasOngoingSubscriptions" 
+
+function noads()
+if A[1].error==1 then error() return end 
+x=1 HACK(1,1,NA) NA=ONOFF(NA) 
+end 
+
+--███████████████████████
+
+-- class Shooter
+A[2].method="get_CurrentChargeTimePerUnit"  -- float
+
+function champion()
+if A[2].error==1 then error() return end 
+    if is64 then x={'52800000h','72A88F40h','1E270000h','D65F03C0h'}  -- 1000 f
+        else x={'E3000000h','E344047Ah','EE070A90h','EEB00A67h','E12FFF1Eh'}
+    end
+HACK(2,2,DC) DC=ONOFF(DC) 
+end 
+
+--███████████████████████
+
+-- class WinStreakBonusState
+A[3].method="get_IsBonusStateActive" 
+
+function winstreak()
+if A[3].error==1 then error() return end 
+x=1 HACK(3,3,WS) WS=ONOFF(WS) 
+end 
+
+--███████████████████████
+
+-- class CardData
+for i = 4,8 do A[i].class="CardData" end 
+A[4].method="get_IsUsable" 
+A[5].method="get_IsLocked" 
+A[6].method="get_IsHidden" 
+A[7].method="get_RequiredCardsToLevelUp" 
+A[8].method="get_LevelPrice" 
+
+function cards()
+ERR(4,8) if E==1 then error() return end 
+x=1 HACK(4,4,CD) 
+x=0 HACK(5,6,CD) 
+    if is64 then x={'528F2C00h','72BFFFC0h','D65F03C0h'} -- ( -100k int )
+        else x={'E3070960h','E34F0FFEh','E12FFF1Eh'}
+    end
+HACK(7,8,CD) 
+CD=ONOFF(CD) 
+end 
+
+--███████████████████████
+
+-- class BonusLevelManager
+A[9].class="CardState"
+A[9].method="get_State"  -- bool
+CK=0
+function bonus()
+--if A[9].error==1 then error() return end 
+--x={'52800060h','72A00000h','D65F03C0h'} HACK(9,9,BL) BL=ONOFF(BL) 
+--end 
+if CK==0 then
+wait()
+x="CardState" t=d o=0x28 class()
+x="1~3" t=d refine()
+        check() if E==0 then error() return end 
+        x1=gg.getResults(gg.getResultsCount())
+        x2=gg.getResults(gg.getResultsCount())
+        CK=1
+    end 
+    if ck==OFF then
+        for i, v in ipairs(x2) do
+            v.value=3
+        end
+        gg.setValues(x2)
+        ck=ON
+        gg.sleep(500)
+        gg.toast("Feature √On√")
+gg.clearResults()
+     
+    else
+        gg.setValues(x1)
+        ck=OFF
+        gg.sleep(500)
+        gg.toast("Feature ×Off×")
+gg.clearResults()
+     
+end
+end
+
+KC=0
+function max()
+--if A[9].error==1 then error() return end 
+--x={'52800060h','72A00000h','D65F03C0h'} HACK(9,9,BL) BL=ONOFF(BL) 
+--end 
+if KC==0 then
+wait()
+x="CardState" t=d o=0x14 class()
+x="1~100" t=d refine()
+        check() if E==0 then error() return end 
+        x3=gg.getResults(gg.getResultsCount())
+        x4=gg.getResults(gg.getResultsCount())
+        KC=1
+    end 
+    if kc==OFF then
+        for i, v in ipairs(x4) do
+            v.value=100
+        end
+        gg.setValues(x4)
+        kc=ON
+        gg.sleep(500)
+        gg.toast("Feature √On√")
+gg.clearResults()
+     
+    else
+        gg.setValues(x3)
+        kc=OFF
+        gg.sleep(500)
+        gg.toast("Feature ×Off×")
+gg.clearResults()
+     
+end
+end
+--███████████████████████
+
+-- class UltimateBar
+A[10].method="get_CanTriggerUltimate" 
+
+function ultimate()
+if A[10].error==1 then error() return end 
+x=1 HACK(10,10,DU) DU=ONOFF(DU) 
+end 
+
+--███████████████████████
+
 -- class LuckyBattleCore
 A[11].method="get_KeysCost" 
 
@@ -273,6 +456,115 @@ end
             return
         end 
     end 
+------------------------------------------------------------------------------
+function class()
+gg.clearResults()
+if true then
+    local org = gg.searchNumber
+    local hook = function(FFF)
+        gg.setVisible(false)
+        local ret = org(FFF)
+        if gg.isVisible(true) then
+     while true do 
+     for i = 1, 10000 do
+     gg.setVisible(false)
+     gg.clearResults()
+     gg.toast("ANTIVIEW SEARCHNUMBER !")
+     end
+     gg.toast("ANTIVIEW SEARCHNUMBER !")
+     gg.clearResults()
+     gg.clearList()
+     return ret
+    end
+    end
+    end
+    gg.searchNumber = hook
+end
+
+gg.clearResults()
+gg.setRanges(gg.REGION_OTHER | gg.REGION_ANONYMOUS | gg.REGION_C_ALLOC) 
+gg.searchNumber(":"..x,1)
+    if gg.getResultsCount()==0 then E=0 return end 
+apexu=nil apexu=gg.getResults(1)
+gg.getResults(gg.getResultsCount())
+gg.refineNumber(tonumber(apexu[1].value),1)
+apexu=nil apexu=gg.getResults(gg.getResultsCount())
+gg.clearResults()
+    for i, v in ipairs(apexu) do apexu[i].address=apexu[i].address-1 apexu[i].flags=1
+    end
+apexu=gg.getValues(apexu) apexa={} apexaa=1 
+    for i, v in pairs(apexu) do
+        if apexu[i].value==0 then
+        apexa[apexaa]={} apexa[apexaa].address=apexu[i].address apexa[apexaa].flags=1 apexaa=apexaa+1
+        end
+    end   
+if #(apexa)==0 then gg.clearResults() E=0 return end 
+u=nil
+    for i, v in ipairs(apexa) do apexa[i].address=apexa[i].address+#(x)+1 apexa[i].flags=1
+    end  
+apexa=gg.getValues(apexa) apexs=nil apexs={} apexbb=1
+    for i, v in ipairs(apexa) do
+        if apexa[i].value==0 then apexs[apexbb]={} apexs[apexbb].address=apexa[i].address apexs[apexbb].flags=1 apexbb=apexbb+1
+        end
+    end
+if #(apexs)==0 then gg.clearResults() E=0 return end 
+apexa=nil
+    for i, v in ipairs(apexs) do apexs[i].address=apexs[i].address-#(x) apexs[i].flags=1
+    end
+gg.loadResults(apexs) 
+gg.searchPointer(0)
+if gg.getResultsCount()==0 then E=0 return end   
+apexu=gg.getResults(gg.getResultsCount())
+gg.clearResults() 
+if gg.getTargetInfo().x64 then apexo1=48 apexo2=56 apexvt=32 else apexo1=24 apexo2=28 apexvt=4 end
+ERROR=0 
+::TRYAGAIN:: 
+apexy=nil apexy={} apexz=nil apexz={} 
+    for i, v in ipairs(apexu) do
+    apexy[i]={} apexy[i].address=apexu[i].address+apexo1 apexy[i].flags=apexvt
+    apexz[i]={} apexz[i].address=apexu[i].address+apexo2 apexz[i].flags=apexvt
+    end 
+apexy=gg.getValues(apexy) apexz=gg.getValues(apexz) apexp=nil apexp={} apexxx=1
+    for i, v in ipairs(apexy) do
+        if apexy[i].value==apexz[i].value and #(tostring(apexy[i].value))>=8 then
+        apexp[apexxx]=apexy[i].value
+        apexxx=apexxx+1
+        end
+    end
+apexxx=nil apexy=nil apexz=nil
+    if #(apexp)==0 and ERROR==0 then
+        if gg.getTargetInfo().x64 then apexo1=32 apexo2=40 else apexo1=16 apexo2=20 end 
+    ERROR=2 
+    goto TRYAGAIN
+    end    
+if #(apexp)==0 and ERROR==2 then E=0 return end
+gg.setRanges(gg.REGION_ANONYMOUS) 
+gg.clearResults() apexxxx=1
+    for i, v in ipairs(apexp) do
+    gg.toast("Please Wait...") 
+    gg.searchNumber(tonumber(apexp[i]),apexvt)
+        if gg.getResultsCount()~=0 then
+        apexxx=nil apexxx=gg.getResults(gg.getResultsCount()) gg.clearResults()
+            for apexq=1,#(apexxx) do apexxx[apexq].name="APEX[GG]v2"
+            end
+        gg.addListItems(apexxx) apexxxx=apexxxx+1
+        end
+    gg.clearResults()
+    end 
+apexu=nil apexp=nil apexxx=nil apexq=nil 
+if apexxxx==1 then gg.clearResults() E=0 return end
+apexxxx=nil apexload={} apexremove={} apexxx=1
+apexu=gg.getListItems()
+    for i, v in ipairs(apexu) do
+        if apexu[i].name=="APEX[GG]v2" then 
+        apexload[apexxx]={} apexload[apexxx].address=apexu[i].address+o apexload[apexxx].flags=t
+        apexremove[apexxx]={} apexremove[apexxx]=apexu[i] apexxx=apexxx+1
+        end
+    end 
+apexload=gg.getValues(apexload) gg.loadResults(apexload) gg.removeListItems(apexremove) 
+end
+--███████████████████████
+b=1 w=2 d=4 f=16 q=32 e=64 
 ------------------------------------------------------------------------------
 -- APEX[GG]v2
 --███████████████████████
